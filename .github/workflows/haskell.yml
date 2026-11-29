@@ -35,7 +35,11 @@ jobs:
         run: |
           curl https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta/-/raw/master/bootstrap.sh | SKIP_GHC=1 sh
           . ~/.ghc-wasm/env
-          ghcup config add-release-channel https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta/-/raw/master/ghcup-wasm-0.0.9.yaml
+          # Pinned, not master: the channel on master is a moving target and
+          # dropped the env.ghc snapshot below when upstream bumped 9.12 to
+          # 9.12.4.20260731, which broke this job without a change of ours.
+          # Re-pin this when bumping env.ghc.
+          ghcup config add-release-channel https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta/-/raw/60098a5076557e327b326a1a3ba3b5fb4fec1e49/ghcup-wasm-0.0.9.yaml
           ghcup install ghc ${{env.ghc}} -- $CONFIGURE_ARGS
 
       - name: Restore Cache ~/.cabal/store
