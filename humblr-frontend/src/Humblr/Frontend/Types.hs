@@ -35,6 +35,8 @@ module Humblr.Frontend.Types (
   isAdminMode,
   Modal (..),
   ShareInfo (..),
+  NativeShareInfo (..),
+  nativeShareInfo,
   BlobURLs (..),
   EditedAttachment (..),
   ImageUrl (..),
@@ -294,6 +296,36 @@ instance FromJSON ShareInfo where
       <$> (toMisoString <$> (o .: "url" :: Parser T.Text))
       <*> o .: "title"
       <*> o .: "text"
+
+{- | The payload we actually hand to @navigator.share@.
+
+See Note [Sharing the text and the URL as a single string].
+-}
+data NativeShareInfo = NativeShareInfo {title :: !T.Text, text :: !T.Text}
+  deriving (Show, Generic, Eq)
+  deriving anyclass (Miso.ToJSVal)
+
+{- | Flattens a 'ShareInfo' into the payload for @navigator.share@.
+
+Note [Sharing the text and the URL as a single string]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+WebKit turns the @text@ and @url@ members of a @ShareData@ into two
+/separate/ items of the iOS share sheet (an @NSString@ and an @NSURL@).
+Some share extensions, notably X's, take the URL item only and silently drop
+the text one, so the body of the article never reaches the composer.
+
+Putting everything into a single @text@ member --- and passing no @url@
+member at all --- leaves the share sheet with exactly one item, which every
+target keeps.  Chrome on Android concatenates both members in the very same
+way, so nothing is lost by doing it ourselves.  Note that the URL must be
+absolute here: only the @url@ member is resolved against the document.
+-}
+nativeShareInfo :: ShareInfo -> NativeShareInfo
+nativeShareInfo info =
+  NativeShareInfo
+    { title = info.title
+    , text = info.text <> "\n" <> fromMisoString info.url
+    }
 
 data Modal = Share !ShareInfo
   deriving (Show, Generic, Eq)

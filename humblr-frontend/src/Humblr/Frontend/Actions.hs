@@ -244,20 +244,20 @@ updateModel (SetFieldValue fid v) = io_ do
 updateModel (ShareArticle art) = io do
   share <- eval "navigator.share"
   absent <- isUndefined share
-  rootUri <-
-    getURI
-      <&> #uriPath .~ ""
-      <&> #uriQueryString .~ mempty
-      <&> #uriFragment .~ ""
+  -- NOTE: Miso's 'getURI' only ever gives us a *relative* URI, so we have to
+  -- prepend the origin ourselves to get a URL that is shareable as plain text.
+  origin <- fmap (fromMaybe "") . fromJSVal =<< eval "window.location.origin"
   let url =
-        toMisoString $
-          rootUri {uriPath = toMisoString $ toUrlPiece $ rootApiLinks.frontend.articlePage art.slug}
+        origin
+          <> "/"
+          <> toMisoString (toUrlPiece $ rootApiLinks.frontend.articlePage art.slug)
       title = T.strip $ CM.nodeToPlainText $ (fromMaybe <$> id <*> getSummary) $ CM.commonmarkToNode [] art.body
       shareDesc = ShareInfo {text = title, ..}
   if absent
     then pure $ ShowModal $ Share shareDesc
     else do
-      shared <- toJSVal shareDesc
+      -- See Note [Sharing the text and the URL as a single string]
+      shared <- toJSVal $ nativeShareInfo shareDesc
       navigator <- eval "navigator"
       NoOp <$ (navigator # "share" $ shared)
 updateModel (ShowModal modal) = #modal ?= modal
