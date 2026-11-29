@@ -13,11 +13,11 @@ jobs:
       CABAL_DIR: /home/runner/.cabal
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           ref: ${{github.event.pull_request.head.sha || github.sha}}
       - name: Calculate hash keys
-        uses: actions/github-script@v6
+        uses: actions/github-script@v6.4.1
         id: cache-keys
         with:
           script: |
@@ -25,7 +25,7 @@ jobs:
             await script({ os: "ubuntu", plan: "cabal-wasm", path: ${{toJSON(env.project-file)}}, core, glob })
 
       - name: Setup GHCup
-        uses: haskell/ghcup-setup@v1
+        uses: haskell/ghcup-setup@v1.2.3
       - name: Install Booting GHC
         run: |
           ghcup install ghc 9.12.4
@@ -39,14 +39,14 @@ jobs:
           ghcup install ghc ${{env.ghc}} -- $CONFIGURE_ARGS
 
       - name: Restore Cache ~/.cabal/store
-        uses: actions/cache@v4
+        uses: actions/cache@v4.3.0
         with:
           path: ~/.cabal/store
           key: ${{steps.cache-keys.outputs.store}}
           restore-keys: ${{steps.cache-keys.outputs.store-restore}}
 
       - name: Cache dist-newstyle
-        uses: actions/cache@v4
+        uses: actions/cache@v4.3.0
         with:
           path: |
             dist-newstyle
@@ -68,7 +68,7 @@ jobs:
           rsync -avr _build/workers --exclude '**/node_modules' workers/
           tar cavf workers.tar.zst workers
       - name: Upload Aritracts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           path: workers.tar.zst
           name: workers
@@ -78,9 +78,9 @@ jobs:
     name: Fourmolu
     runs-on: ubuntu-latest
     steps:
-      # Note that you must checkout your code before running fourmolu/fourmolu-action
-      - uses: actions/checkout@v4
-      - uses: fourmolu/fourmolu-action@v13
+      # Note that you must checkout your code before running haskell-actions/run-fourmolu
+      - uses: actions/checkout@v4.4.0
+      - uses: haskell-actions/run-fourmolu@v13
         with:
           version: "0.20.0.0"
           pattern: |
@@ -93,8 +93,8 @@ jobs:
     name: Cabal Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: haskell-actions/setup@v2
+      - uses: actions/checkout@v4.4.0
+      - uses: haskell-actions/setup@v2.12.1
         with:
           cabal-version: 3.12.1.0
           ghc-version: 9.10.1
