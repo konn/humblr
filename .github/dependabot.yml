@@ -13,3 +13,10 @@ updates:
       actions:
         patterns:
           - "*"
+    ignore:
+      # haskell/ghcup-setup only ever releases v1.x; `7.10.3` is a leftover
+      # branch from testing GHC 7.10.3 on Ubuntu 22.04, not a release of the
+      # action.  Dependabot reads semver-shaped branch names as versions too,
+      # so it offered it as a major upgrade over v1.2.3.
+      - dependency-name: "haskell/ghcup-setup"
+        versions: ["7.10.3"]
