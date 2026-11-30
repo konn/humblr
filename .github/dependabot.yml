@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Keeps the `uses:` refs in .github/workflows fresh.  Dependabot refreshes
+  # .github/workflows/actions.lock in the same pull request, so the Actions
+  # Lockfile job stays green without a manual `gh actions-lock` run.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # One pull request for the lot: every bump rewrites actions.lock, and
+    # separate pull requests would all conflict on that one file.
+    groups:
+      actions:
+        patterns:
+          - "*"
