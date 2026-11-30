@@ -11,7 +11,7 @@ workflows:
         - 'github/gh-actions-lock@verify/v0.5.1'
         - 'haskell-actions/run-fourmolu@v13'
         - 'haskell-actions/setup@v2.12.1'
-        - 'haskell/ghcup-setup@v1.2.3'
+        - 'haskell/ghcup-setup@7.10.3'
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
@@ -48,8 +48,8 @@ dependencies:
         commit: 'sha1-0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d'
         owner_id: 75048950
         repo_id: 623796603
-    'haskell/ghcup-setup@v1.2.3':
-        ref: 'v1.2.3'
-        commit: 'sha1-269e121e9e7528761aca5a606a53fe9d04cd6658'
+    'haskell/ghcup-setup@7.10.3':
+        ref: '7.10.3'
+        commit: 'sha1-ff5c1ee6a529e72d3e4fb30e61e0730ba8bc8d5c'
         owner_id: 450574
         repo_id: 901652199

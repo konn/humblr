@@ -25,7 +25,7 @@ jobs:
             await script({ os: "ubuntu", plan: "cabal-wasm", path: ${{toJSON(env.project-file)}}, core, glob })
 
       - name: Setup GHCup
-        uses: haskell/ghcup-setup@v1.2.3
+        uses: haskell/ghcup-setup@7.10.3
       - name: Install Booting GHC
         run: |
           ghcup install ghc 9.12.4
