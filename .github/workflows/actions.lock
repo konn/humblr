@@ -10,7 +10,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'github/gh-actions-lock@verify/v0.5.1'
         - 'haskell-actions/run-fourmolu@v13'
-        - 'haskell-actions/setup@v2.12.1'
+        - 'haskell-actions/setup@v2.13.0'
         - 'haskell/ghcup-setup@v1.2.3'
 dependencies:
     'actions/cache@v6.1.0':
@@ -43,9 +43,9 @@ dependencies:
         commit: 'sha1-1b9df64b784203126500372730b9725c97e4040b'
         owner_id: 75048950
         repo_id: 498248740
-    'haskell-actions/setup@v2.12.1':
-        ref: 'v2.12.1'
-        commit: 'sha1-0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d'
+    'haskell-actions/setup@v2.13.0':
+        ref: 'v2.13.0'
+        commit: 'sha1-32491538473d282b03c60123adbd44def9677079'
         owner_id: 75048950
         repo_id: 623796603
     'haskell/ghcup-setup@v1.2.3':

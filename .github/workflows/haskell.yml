@@ -98,7 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: haskell-actions/setup@v2.12.1
+      - uses: haskell-actions/setup@v2.13.0
         with:
           cabal-version: 3.12.1.0
           ghc-version: 9.10.1
